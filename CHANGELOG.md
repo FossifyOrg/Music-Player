@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.7] - 2026-12-08
+### Changed
+- Updated translations
+
 ## [1.8.6] - 2026-11-18
 ### Changed
 - Updated translations
@@ -146,7 +150,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [#298]: https://github.com/FossifyOrg/Music-Player/issues/298
 [#361]: https://github.com/FossifyOrg/Music-Player/issues/361
 
-[Unreleased]: https://github.com/FossifyOrg/Music-Player/compare/1.8.6...HEAD
+[Unreleased]: https://github.com/FossifyOrg/Music-Player/compare/1.8.7...HEAD
+[1.8.7]: https://github.com/FossifyOrg/Music-Player/compare/1.8.6...1.8.7
 [1.8.6]: https://github.com/FossifyOrg/Music-Player/compare/1.8.5...1.8.6
 [1.8.5]: https://github.com/FossifyOrg/Music-Player/compare/1.8.4...1.8.5
 [1.8.4]: https://github.com/FossifyOrg/Music-Player/compare/1.8.3...1.8.4

@@ -81,6 +81,7 @@ class TracksActivity : SimpleMusicActivity() {
     override fun onResume() {
         super.onResume()
         setupTopAppBar(binding.tracksAppbar, NavigationIcon.Arrow, searchMenuItem = searchMenuItem)
+        (binding.tracksList.adapter as? TracksHeaderAdapter)?.updateColors(getProperTextColor())
         refreshTracks()
     }
 
@@ -226,7 +227,13 @@ class TracksActivity : SimpleMusicActivity() {
                 if (sourceType == TYPE_ALBUM) {
                     val currAdapter = binding.tracksList.adapter
                     if (currAdapter == null) {
-                        TracksHeaderAdapter(this, listItems, binding.tracksList) {
+                        TracksHeaderAdapter(
+                            activity = this,
+                            items = listItems,
+                            recyclerView = binding.tracksList,
+                            playAlbumClick = { playAlbum(shuffle = false) },
+                            shufflePlayClick = { playAlbum(shuffle = true) }
+                        ) {
                             itemClicked(it as Track)
                         }.apply {
                             binding.tracksList.adapter = this
@@ -379,6 +386,22 @@ class TracksActivity : SimpleMusicActivity() {
             if (granted) {
                 val startIndex = tracks.indexOf(track)
                 prepareAndPlay(tracks, startIndex)
+            } else {
+                PermissionRequiredDialog(this, org.fossify.commons.R.string.allow_notifications_music_player, { openNotificationSettings() })
+            }
+        }
+    }
+
+    private fun playAlbum(shuffle: Boolean) {
+        val tracks = (binding.tracksList.adapter as? TracksHeaderAdapter)?.items?.filterIsInstance<Track>().orEmpty()
+        if (tracks.isEmpty()) {
+            return
+        }
+
+        handleNotificationPermission { granted ->
+            if (granted) {
+                prepareAndPlay(tracks, if (shuffle) tracks.indices.random() else 0)
+                withPlayer { shuffleModeEnabled = shuffle }
             } else {
                 PermissionRequiredDialog(this, org.fossify.commons.R.string.allow_notifications_music_player, { openNotificationSettings() })
             }

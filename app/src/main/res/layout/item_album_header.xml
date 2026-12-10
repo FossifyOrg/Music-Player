@@ -58,10 +58,34 @@
         android:paddingStart="@dimen/normal_margin"
         android:paddingEnd="@dimen/medium_margin"
         android:textSize="@dimen/normal_text_size"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@+id/album_image"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/album_image"
         app:layout_constraintTop_toBottomOf="@+id/album_artist"
         tools:text="2019 • 3 Tracks • 0:39:25" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/album_play"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/normal_margin"
+        android:layout_marginEnd="@dimen/small_margin"
+        android:text="@string/play_album"
+        app:layout_constraintEnd_toStartOf="@+id/album_shuffle"
+        app:layout_constraintHorizontal_chainStyle="spread"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/album_image" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/album_shuffle"
+        style="@style/Widget.Material3.Button.OutlinedButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/small_margin"
+        android:layout_marginTop="@dimen/normal_margin"
+        android:text="@string/shuffle_play"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/album_play"
+        app:layout_constraintTop_toBottomOf="@+id/album_image" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

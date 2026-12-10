@@ -1,6 +1,7 @@
 package org.fossify.musicplayer.adapters
 
 import android.annotation.SuppressLint
+import android.content.res.ColorStateList
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
@@ -8,7 +9,9 @@ import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
 import org.fossify.commons.dialogs.ConfirmationDialog
 import org.fossify.commons.extensions.beGone
 import org.fossify.commons.extensions.beVisible
+import org.fossify.commons.extensions.getContrastColor
 import org.fossify.commons.extensions.getFormattedDuration
+import org.fossify.commons.extensions.getProperPrimaryColor
 import org.fossify.commons.extensions.setupViewBackground
 import org.fossify.commons.helpers.ensureBackgroundThread
 import org.fossify.commons.views.MyRecyclerView
@@ -24,11 +27,16 @@ import org.fossify.musicplayer.models.AlbumHeader
 import org.fossify.musicplayer.models.ListItem
 import org.fossify.musicplayer.models.Track
 
-class TracksHeaderAdapter(activity: SimpleActivity, items: ArrayList<ListItem>, recyclerView: MyRecyclerView, itemClick: (Any) -> Unit) :
+class TracksHeaderAdapter(activity: SimpleActivity, items: ArrayList<ListItem>, recyclerView: MyRecyclerView,
+    private val playAlbumClick: () -> Unit,
+    private val shufflePlayClick: () -> Unit,
+    itemClick: (Any) -> Unit
+) :
     BaseMusicAdapter<ListItem>(items, activity, recyclerView, itemClick), RecyclerViewFastScroller.OnPopupTextUpdate {
 
     private val ITEM_HEADER = 0
     private val ITEM_TRACK = 1
+    private val RIPPLE_ALPHA = 40
 
     override val cornerRadius = resources.getDimension(org.fossify.commons.R.dimen.rounded_corner_radius_big).toInt()
 
@@ -159,6 +167,20 @@ class TracksHeaderAdapter(activity: SimpleActivity, items: ArrayList<ListItem>, 
 
             arrayOf(albumTitle, albumArtist, albumMeta).forEach {
                 it.setTextColor(textColor)
+            }
+
+            val primaryColor = context.getProperPrimaryColor()
+            albumPlay.apply {
+                backgroundTintList = ColorStateList.valueOf(primaryColor)
+                setTextColor(primaryColor.getContrastColor())
+                setOnClickListener { playAlbumClick() }
+            }
+
+            albumShuffle.apply {
+                strokeColor = ColorStateList.valueOf(primaryColor)
+                setTextColor(primaryColor)
+                rippleColor = ColorStateList.valueOf(primaryColor).withAlpha(RIPPLE_ALPHA)
+                setOnClickListener { shufflePlayClick() }
             }
 
             ensureBackgroundThread {

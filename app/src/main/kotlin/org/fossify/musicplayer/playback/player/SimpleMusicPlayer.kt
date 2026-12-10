@@ -13,8 +13,7 @@ import org.fossify.musicplayer.extensions.maybeRestartOnPrevious
 import org.fossify.musicplayer.extensions.move
 import org.fossify.musicplayer.extensions.shuffledMediaItemsIndices
 import org.fossify.musicplayer.inlines.indexOfFirstOrNull
-
-private const val DEFAULT_SHUFFLE_ORDER_SEED = 42L
+import kotlin.random.Random
 
 @UnstableApi
 class SimpleMusicPlayer(private val exoPlayer: ExoPlayer) : ForwardingPlayer(exoPlayer) {
@@ -55,6 +54,55 @@ class SimpleMusicPlayer(private val exoPlayer: ExoPlayer) : ForwardingPlayer(exo
 
     override fun getAudioSessionId() = exoPlayer.audioSessionId
 
+    /**
+     * Creates a new shuffle order each time shuffle is enabled. ExoPlayer keeps the previous order when shuffle is
+     * turned off and on again, which made the same order repeat, so the order is rebuilt here.
+     */
+    override fun setShuffleModeEnabled(shuffleModeEnabled: Boolean) {
+        if (shuffleModeEnabled && !exoPlayer.shuffleModeEnabled) {
+            createShuffleOrderStartingWithCurrentItem()
+        }
+        super.setShuffleModeEnabled(shuffleModeEnabled)
+    }
+
+    /**
+     * ExoPlayer replaces the shuffle order with a random one when the playlist is replaced, so the item that starts
+     * playing can sit in the middle of the order. The order is rebuilt so that it starts with that item.
+     */
+    override fun setMediaItems(mediaItems: List<MediaItem>) {
+        super.setMediaItems(mediaItems)
+        maybeCreateShuffleOrderStartingWithCurrentItem()
+    }
+
+    override fun setMediaItems(mediaItems: List<MediaItem>, resetPosition: Boolean) {
+        super.setMediaItems(mediaItems, resetPosition)
+        maybeCreateShuffleOrderStartingWithCurrentItem()
+    }
+
+    override fun setMediaItems(mediaItems: List<MediaItem>, startIndex: Int, startPositionMs: Long) {
+        super.setMediaItems(mediaItems, startIndex, startPositionMs)
+        maybeCreateShuffleOrderStartingWithCurrentItem()
+    }
+
+    private fun maybeCreateShuffleOrderStartingWithCurrentItem() {
+        if (exoPlayer.shuffleModeEnabled) {
+            createShuffleOrderStartingWithCurrentItem()
+        }
+    }
+
+    /**
+     * Starts the shuffled order with the item that is playing, followed by a random order of the other items.
+     * Without this the current item can sit in the middle of the order, and the items before it are skipped.
+     */
+    private fun createShuffleOrderStartingWithCurrentItem() {
+        val itemCount = exoPlayer.mediaItemCount
+        val currentIndex = exoPlayer.currentMediaItemIndex
+        if (itemCount == 0 || currentIndex !in 0 until itemCount) return
+
+        val indices = listOf(currentIndex) + (0 until itemCount).filter { it != currentIndex }.shuffled()
+        exoPlayer.shuffleOrder = DefaultShuffleOrder(indices.toIntArray(), Random.nextLong())
+    }
+
     fun setSkipSilence(skipSilence: Boolean) {
         exoPlayer.skipSilenceEnabled = skipSilence
     }
@@ -65,7 +113,7 @@ class SimpleMusicPlayer(private val exoPlayer: ExoPlayer) : ForwardingPlayer(exo
      */
     @Deprecated("Should be rewritten when https://github.com/androidx/media/issues/325 is implemented.")
     fun setShuffleIndices(indices: IntArray) {
-        val shuffleOrder = DefaultShuffleOrder(indices, DEFAULT_SHUFFLE_ORDER_SEED)
+        val shuffleOrder = DefaultShuffleOrder(indices, Random.nextLong())
         exoPlayer.shuffleOrder = shuffleOrder
     }
 
@@ -94,7 +142,7 @@ class SimpleMusicPlayer(private val exoPlayer: ExoPlayer) : ForwardingPlayer(exo
             shuffledIndices.move(currentIndex = shuffledCurrentIndex, newIndex = shuffledNewIndex)
             exoPlayer.shuffleOrder = DefaultShuffleOrder(
                 shuffledIndices.toIntArray(),
-                DEFAULT_SHUFFLE_ORDER_SEED
+                Random.nextLong()
             )
         }
     }

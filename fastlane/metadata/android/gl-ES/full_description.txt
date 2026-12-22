@@ -1,10 +1,10 @@
 Presentamos Fossify Music Player – o teu portal ao entretemento musical sen límites. Dille adeus á publicidade invasiva e saúda unha experiencia musical sen interrupcións, deseñada para acompañarte aló onde vaias.
 
 🚫 ESCOITA SEN PUBLICIDADE:
-Entendemos o valor do teu tempo e a intimidade da túa experiencia musical. É por iso que Fossify Music Player non ten anuncio ningún. Non hai distraccións, so puro deleite musical. Xa esteas na casa, de camiño a algures, ou explorando na natureza, goza da túa música sen interrupcións.
+Entendemos o valor do teu tempo e a intimidade da túa experiencia musical. É por iso que Fossify Music Player non ten anuncio ningún. Non hai distraccións, só puro deleite musical. Xa esteas na casa, de camiño a algures, ou explorando na natureza, goza da túa música sen interrupcións.
 
 📶 ACCESO SEN CONEXIÓN:
-Leva a túa musica canda ti aló onde vaias, mesmo a Marte. Fossify Music Player funciona sen conexión, para que poidas escoitar as túas pistas favoritas cando sexa, en calquera sitio, sen precisares conexión a Internet.
+Leva a túa música canda ti aló onde vaias, mesmo a Marte. Fossify Music Player funciona sen conexión, para que poidas escoitar as túas pistas favoritas cando sexa, en calquera sitio, sen precisares conexión a Internet.
 
 🚀 ULTRARRÁPIDA E EFICIENTE:
 Preocúpache esgotar a batería mentres te deixas levar pola música? Malia as súas funcións avanzadas, Fossify Music Player mantén un tamaño pequeno de aplicación, para que a descarga e instalación sexan rápidas e sen problemas. Experimenta unha navegación sen trabas e un rendemento perfecto mentres te deleitas coas túas melodías favoritas.
@@ -19,13 +19,13 @@ Arrola as túas noites coa función de temporizador de apagado. Elixe as túas p
 Crea e manexa listas de reprodución sen esforzo. Organiza a túa biblioteca musical, personaliza as etiquetas das pistas, e mesmo edita a información da canción como prefiras. Reproduce en modo aleatorio, repite, salta e avanza polas túas pistas con facilidade.
 
 🔒 PRIVACIDADE ASEGURADA:
-A túa privacidade é nosa máxima prioridade. Fossify Music Player non recolle nin comparte ningunha información do usuario con terceiros. Goza da tranquilidade de saber que o teu viaxe musical permanece privado e seguro.
+A túa privacidade é nosa máxima prioridade. Fossify Music Player non recolle nin comparte ningunha información do usuario con terceiros. Goza da tranquilidade de saber que a túa viaxe musical permanece privada e segura.
 
 🌈 DESEÑO MODERNO E INTERFACE INTUITIVA:
 Goza dun deseño moderno e limpo, cunha interface sinxela de usar. A aplicación presenta un esquema material design e unha opción de tema escuro, ofrecendo unha experiencia de usuario visualmente atractiva e cómoda.
 
 🎨 INTERFACE PERSONALIZÁBEL:
-Personaliza a túa experiencia musical con widgets personalizables e cores de interface. Controla a túa musica fácilmente dende a barra de estado, os widgets ou os botóns dos auriculares, todo á medida da túa escolla.
+Personaliza a túa experiencia musical con widgets personalizables e cores de interface. Controla a túa música facilmente dende a barra de estado, os widgets ou os botóns dos auriculares, todo á medida da túa escolla.
 
 🌐 TRANSPARENCIA DE CÓDIGO ABERTO:
 A túa privacidade é a máxima prioridade. Fossify Music Player funciona completamente sen conexión, completamente sen anuncios e non solicita permisos innecesarios. Aínda máis, é completamente de código aberto, ofrecéndoche total tranquilidade, xa que tes acceso ao código fonte para auditar a súa seguridade e privacidade.
